@@ -569,3 +569,50 @@ main {
 .price-card.popular {
   outline: 3px solid #f59e0b;
 }
+
+/* Mobile top bar: one clean row + scrollable menu strip */
+@media (max-width: 760px) {
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px 16px 10px;
+  }
+  .brand {
+    font-size: 1.05rem;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+  }
+  .nav .btn-small {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .nav-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-links a {
+    flex: 0 0 auto;
+    background: #fff;
+    border: 1px solid #f3e2d3;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+}
