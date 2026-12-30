@@ -551,3 +551,21 @@ main {
 .panel {
   overflow-x: auto;
 }
+
+/* Pricing cards */
+.price-card {
+  position: relative;
+  text-align: left;
+}
+.price-card .amount {
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 10px 0 14px;
+}
+.price-card ul {
+  padding-left: 20px;
+  line-height: 1.9;
+}
+.price-card.popular {
+  outline: 3px solid #f59e0b;
+}
