@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logistics Management System — Distribution Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>🚚 Team Ingenious<br />Logistics</h1>
+      <div class="sub">DISTRIBUTION DASHBOARD</div>
+      <a class="on" href="#orders">📦 Distribution Orders</a>
+      <a href="#drivers">👨‍✈️ Drivers</a>
+      <a href="#trucks">🚛 Truck Fleet</a>
+      <a href="#clients">🏢 Clients</a>
+      <a href="#add">➕ New Order</a>
+    </aside>
+    <main>
+      <div class="hero">
+        <img src="images/truck-fleet.jpg" alt="Truck fleet" />
+        <div class="text">
+          <h2>Distribution, under control.</h2>
+          <p>Trucks, drivers, clients aur orders — sab ek dashboard par.</p>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="emo">📦</div>
+          <b id="kOrders">0</b><span>Total Orders</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">🛣️</div>
+          <b id="kTransit">0</b><span>In Transit</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">✅</div>
+          <b id="kDelivered">0</b><span>Delivered</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">🚛</div>
+          <b id="kTrucks">0</b><span>Trucks in Fleet</span>
+        </div>
+      </div>
+      <div class="panel" id="orders">
+        <h3>📦 Distribution Orders</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Client</th>
+              <th>City</th>
+              <th>Driver</th>
+              <th>Truck</th>
+              <th>Qty</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+      </div>
+      <div class="panel" id="add">
+        <h3>➕ New Distribution Order</h3>
+        <form onsubmit="addOrder(event)">
+          <input id="oClient" placeholder="Client name" required />
+          <input id="oCity" placeholder="City" required />
+          <input id="oDriver" placeholder="Driver name" required />
+          <input
+            id="oQty"
+            type="number"
+            placeholder="Quantity"
+            min="1"
+            required
+          />
+          <button class="btn">Add Order</button>
+        </form>
+      </div>
+      <div class="panel" id="drivers">
+        <h3>👨‍✈️ Drivers</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Licence</th>
+              <th>Experience</th>
+            </tr>
+          </thead>
+          <tbody id="driverRows"></tbody>
+        </table>
+      </div>
+      <div class="panel" id="trucks">
+        <h3>🚛 Truck Fleet</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Registration</th>
+              <th>Model</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="truckRows"></tbody>
+        </table>
+      </div>
+      <div class="panel" id="clients">
+        <h3>🏢 Clients</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>City</th>
+              <th>Orders</th>
+            </tr>
+          </thead>
+          <tbody id="clientRows"></tbody>
+        </table>
+      </div>
+    </main>
+    <div class="toast" id="toast">Saved ✅</div>
+
+    <script src="js/dashboard-data.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
