@@ -1,22 +1,112 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RankUp Academy — Coaching Institute (Demo by Shubhant Labs)</title>
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav><b>🎓 RankUp Academy</b><div><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="admin/">Admin</a></div></nav>
-<div class="hero"><h1>Your rank. Our mission.</h1><p>JEE, NEET aur Board exams ke liye small batches, daily tests aur personal mentorship. Pehla demo class bilkul free.</p>
-<a class="btn" href="#admission">Book Free Demo Class →</a></div>
-<section><div class="stats">
-<div class="stat"><b>1,240+</b>Selections</div><div class="stat"><b>18</b>Expert Teachers</div>
-<div class="stat"><b>30</b>Students / Batch</div><div class="stat"><b>12 yrs</b>Experience</div></div></section>
-<section id="courses"><h2>Courses & Fees</h2><p class="muted">Transparent fees, monthly installments available. Koi hidden charge nahi.</p>
-<div class="grid">
-<div class="card"><h3>🚀 JEE Main + Advanced</h3><p class="muted" style="margin:0">Class 11–12 + Droppers · Physics, Chemistry, Maths · Daily practice sheets</p><div class="fee">₹45,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('JEE Main + Advanced')">Enquire →</button></div>
-<div class="card"><h3>🩺 NEET-UG</h3><p class="muted" style="margin:0">Class 11–12 + Droppers · Biology special focus · 180-question weekly tests</p><div class="fee">₹42,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('NEET-UG')">Enquire →</button></div>
-<div class="card"><h3>📚 Class 9–10 Boards</h3><p class="muted" style="margin:0">Maths, Science, English · Olympiad foundation · Parent progress reports</p><div class="fee">₹18,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('Class 9-10 Boards')">Enquire →</button></div>
-</div></section>
-<section id="admission"><h2>Admission Enquiry</h2><p class="muted">Form bharo — hum 24 hours me call karke free demo class fix karenge.</p>
-<form onsubmit="enquire(event)"><input id="eName" placeholder="Student name" required><input id="ePhone" placeholder="Parent phone" required>
-<select id="eCourse"><option>JEE Main + Advanced</option><option>NEET-UG</option><option>Class 9-10 Boards</option></select>
-<select id="eClass"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Dropper</option></select>
-<button class="btn">Submit Enquiry</button></form></section>
-<footer>RankUp Academy · Education Hub, India · Admissions open 2027 batch<br><br>Demo website by <a href="../../">Shubhant Labs</a> — want this for your institute? <a href="../../#contact">Talk to us →</a></footer>
-<script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RankUp Academy — Coaching Institute (Demo by Shubhant Labs)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>🎓 RankUp Academy</b>
+      <div>
+        <a href="#courses">Courses</a><a href="#admission">Admission</a
+        ><a href="admin/">Admin</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Your rank. Our mission.</h1>
+      <p>
+        JEE, NEET aur Board exams ke liye small batches, daily tests aur
+        personal mentorship. Pehla demo class bilkul free.
+      </p>
+      <a class="btn" href="#admission">Book Free Demo Class →</a>
+    </div>
+    <section>
+      <div class="stats">
+        <div class="stat"><b>1,240+</b>Selections</div>
+        <div class="stat"><b>18</b>Expert Teachers</div>
+        <div class="stat"><b>30</b>Students / Batch</div>
+        <div class="stat"><b>12 yrs</b>Experience</div>
+      </div>
+    </section>
+    <section id="courses">
+      <h2>Courses & Fees</h2>
+      <p class="muted">
+        Transparent fees, monthly installments available. Koi hidden charge
+        nahi.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>🚀 JEE Main + Advanced</h3>
+          <p class="muted" style="margin: 0">
+            Class 11–12 + Droppers · Physics, Chemistry, Maths · Daily practice
+            sheets
+          </p>
+          <div class="fee">
+            ₹45,000<span style="font-size: 0.95rem; color: #5b6b8c">/year</span>
+          </div>
+          <button class="btn" onclick="pick('JEE Main + Advanced')">
+            Enquire →
+          </button>
+        </div>
+        <div class="card">
+          <h3>🩺 NEET-UG</h3>
+          <p class="muted" style="margin: 0">
+            Class 11–12 + Droppers · Biology special focus · 180-question weekly
+            tests
+          </p>
+          <div class="fee">
+            ₹42,000<span style="font-size: 0.95rem; color: #5b6b8c">/year</span>
+          </div>
+          <button class="btn" onclick="pick('NEET-UG')">Enquire →</button>
+        </div>
+        <div class="card">
+          <h3>📚 Class 9–10 Boards</h3>
+          <p class="muted" style="margin: 0">
+            Maths, Science, English · Olympiad foundation · Parent progress
+            reports
+          </p>
+          <div class="fee">
+            ₹18,000<span style="font-size: 0.95rem; color: #5b6b8c">/year</span>
+          </div>
+          <button class="btn" onclick="pick('Class 9-10 Boards')">
+            Enquire →
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="admission">
+      <h2>Admission Enquiry</h2>
+      <p class="muted">
+        Form bharo — hum 24 hours me call karke free demo class fix karenge.
+      </p>
+      <form onsubmit="enquire(event)">
+        <input id="eName" placeholder="Student name" required /><input
+          id="ePhone"
+          placeholder="Parent phone"
+          required
+        />
+        <select id="eCourse">
+          <option>JEE Main + Advanced</option>
+          <option>NEET-UG</option>
+          <option>Class 9-10 Boards</option>
+        </select>
+        <select id="eClass">
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Class 11</option>
+          <option>Class 12</option>
+          <option>Dropper</option>
+        </select>
+        <button class="btn">Submit Enquiry</button>
+      </form>
+    </section>
+    <footer>
+      RankUp Academy · Education Hub, India · Admissions open 2027 batch<br /><br />Demo
+      website by <a href="../../">Shubhant Labs</a> — want this for your
+      institute? <a href="../../#contact">Talk to us →</a>
+    </footer>
+    <script src="js/main.js"></script>
+  </body>
+</html>

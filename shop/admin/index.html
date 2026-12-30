@@ -1,30 +1,98 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Dashboard — Shubhant Store</title>
-<link rel="stylesheet" href="css/admin.css"></head><body>
-<aside><h1>🛒 Shubhant Store</h1><div class="sub">ADMIN DASHBOARD</div>
-<a class="on" href="#overview">📊 Overview</a><a href="#orders">🧾 Orders</a><a href="#products">📦 Products</a><a href="#add">➕ Add Product</a>
-<a href="../">🏪 View Store</a><a href="../../">🌐 Shubhant Labs</a></aside>
-<main>
-<h2 id="overview">Namaste, Shubham 👋</h2>
-<p class="muted">Store se connected dashboard — orders yahan live dikhenge, price/stock badlo toh store par turant apply hoga.</p>
-<div class="kpis">
-<div class="kpi"><div class="emo">💰</div><b id="kRevenue">₹0</b><span>Total Revenue</span></div>
-<div class="kpi"><div class="emo">🧾</div><b id="kOrders">0</b><span>Total Orders</span></div>
-<div class="kpi"><div class="emo">📦</div><b id="kProducts">0</b><span>Live Products</span></div>
-<div class="kpi"><div class="emo">🆕</div><b id="kNew">0</b><span>New Orders</span></div>
-</div>
-<div class="panel"><h3>📈 Sales (last 7 orders)</h3><div class="bars" id="bars"></div></div>
-<div class="panel" id="orders"><h3>🧾 Orders</h3><div id="orderList"></div></div>
-<div class="panel" id="products"><h3>📦 Products — price & stock manage karo</h3>
-<table><thead><tr><th>Product</th><th>Category</th><th>Price (₹)</th><th>Stock</th><th>Action</th></tr></thead><tbody id="plist"></tbody></table></div>
-<div class="panel" id="add"><h3>➕ Add New Product</h3>
-<form onsubmit="addProduct(event)">
-<input id="npName" placeholder="Product name" required>
-<select id="npCat"><option>Fashion</option><option>Electronics</option><option>Home & Kitchen</option><option>Beauty</option><option>Sports</option><option>Books</option><option>Toys & Games</option><option>Grocery</option></select>
-<input id="npPrice" type="number" placeholder="Price ₹" required min="1">
-<input id="npMrp" type="number" placeholder="MRP ₹" min="1">
-<button class="btn btn-green">Add to Store</button></form>
-<p class="muted" style="margin:14px 0 0">Naya product turant store par dikhega.</p></div>
-</main>
-<div class="toast" id="toast">Saved ✅ Store updated</div>
-<script src="js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Dashboard — Shubhant Store</title>
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>🛒 Shubhant Store</h1>
+      <div class="sub">ADMIN DASHBOARD</div>
+      <a class="on" href="#overview">📊 Overview</a
+      ><a href="#orders">🧾 Orders</a><a href="#products">📦 Products</a
+      ><a href="#add">➕ Add Product</a> <a href="../">🏪 View Store</a
+      ><a href="../../">🌐 Shubhant Labs</a>
+    </aside>
+    <main>
+      <h2 id="overview">Namaste, Shubham 👋</h2>
+      <p class="muted">
+        Store se connected dashboard — orders yahan live dikhenge, price/stock
+        badlo toh store par turant apply hoga.
+      </p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="emo">💰</div>
+          <b id="kRevenue">₹0</b><span>Total Revenue</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">🧾</div>
+          <b id="kOrders">0</b><span>Total Orders</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">📦</div>
+          <b id="kProducts">0</b><span>Live Products</span>
+        </div>
+        <div class="kpi">
+          <div class="emo">🆕</div>
+          <b id="kNew">0</b><span>New Orders</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📈 Sales (last 7 orders)</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="panel" id="orders">
+        <h3>🧾 Orders</h3>
+        <div id="orderList"></div>
+      </div>
+      <div class="panel" id="products">
+        <h3>📦 Products — price & stock manage karo</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price (₹)</th>
+              <th>Stock</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="plist"></tbody>
+        </table>
+      </div>
+      <div class="panel" id="add">
+        <h3>➕ Add New Product</h3>
+        <form onsubmit="addProduct(event)">
+          <input id="npName" placeholder="Product name" required />
+          <select id="npCat">
+            <option>Fashion</option>
+            <option>Electronics</option>
+            <option>Home & Kitchen</option>
+            <option>Beauty</option>
+            <option>Sports</option>
+            <option>Books</option>
+            <option>Toys & Games</option>
+            <option>Grocery</option>
+          </select>
+          <input
+            id="npPrice"
+            type="number"
+            placeholder="Price ₹"
+            required
+            min="1"
+          />
+          <input id="npMrp" type="number" placeholder="MRP ₹" min="1" />
+          <button class="btn btn-green">Add to Store</button>
+        </form>
+        <p class="muted" style="margin: 14px 0 0">
+          Naya product turant store par dikhega.
+        </p>
+      </div>
+    </main>
+    <div class="toast" id="toast">Saved ✅ Store updated</div>
+    <script src="js/products.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
