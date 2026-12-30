@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubhant Store — E-Commerce Website (Our Product by Shubhant Labs)</title>
+<meta name="description" content="Our e-commerce website product by Shubhant Labs: product catalogue, cart, search, categories and checkout — ready for your brand.">
+<style>
+*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fffaf4;color:#17203a}
+nav{position:sticky;top:0;background:rgba(255,250,244,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;border-bottom:1px solid #f3e4d3;z-index:5}
+nav b{font-size:1.35rem}.grad{background:linear-gradient(90deg,#ff7a59,#ff5e8a,#7c6cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cartbtn{background:#17203a;color:#fff;border:0;padding:11px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:64px 6vw 36px}.hero .emo{font-size:3.6rem}h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.08;margin:12px 0}.hero p{color:#5b657d;max-width:600px;margin:auto}
+.badge{display:inline-block;background:#fff;border:1px solid #ffe0c7;color:#b45a1b;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px}
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:26px 6vw 6px}
+.controls input{padding:13px 18px;border:2px solid #eee0cf;border-radius:999px;width:min(360px,90vw);font-size:1rem}
+.chip{padding:11px 20px;border-radius:999px;border:2px solid #eee0cf;background:#fff;font-weight:700;cursor:pointer}.chip.on{background:#17203a;color:#fff;border-color:#17203a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:34px 6vw 60px;max-width:1240px;margin:auto}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 12px 32px rgba(23,32,58,.08);display:flex;flex-direction:column;gap:8px}
+.card .emo{font-size:3.2rem;text-align:center;padding:22px;background:linear-gradient(135deg,#fff3e4,#ffe9f3);border-radius:16px}
+.card h3{font-size:1.08rem}.card p{color:#5b657d;font-size:.93rem;flex:1}
+.price{font-size:1.25rem;font-weight:900}.price s{color:#aab2c5;font-size:.95rem;font-weight:600}
+.add{background:linear-gradient(90deg,#ff7a59,#ff5e8a);color:#fff;border:0;padding:13px;border-radius:999px;font-weight:800;cursor:pointer}
+.drawer{position:fixed;top:0;right:-400px;width:min(380px,92vw);height:100%;background:#fff;box-shadow:-16px 0 44px rgba(0,0,0,.18);transition:right .25s;z-index:20;padding:26px;overflow:auto}
+.drawer.open{right:0}.drawer h2{margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f0e6d8}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:800}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;padding:18px 0}
+.checkout{width:100%;background:#12b5a5;color:#fff;border:0;padding:15px;border-radius:999px;font-weight:900;cursor:pointer;font-size:1rem}
+.close{float:right;background:none;border:0;font-size:1.4rem;cursor:pointer}
+.note{background:#eef9ff;border-radius:16px;padding:18px;margin:0 6vw 54px;text-align:center;color:#33506e;max-width:1100px;margin-left:auto;margin-right:auto}
+.demo{text-align:center;padding:24px;color:#5b657d}.demo a{color:#d63d6e;font-weight:800}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#17203a;color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:30}.toast.show{transform:translateX(-50%)}
+</style></head><body>
+<nav><b>🛒 Shubhant <span class="grad">Store</span></b><button class="cartbtn" onclick="toggleCart()">Cart (<span id="count">0</span>)</button></nav>
+<div class="hero"><span class="badge">✨ Our Product · E-Commerce Website by Shubhant Labs</span><div class="emo">🛍️</div>
+<h1>Your store.<br><span class="grad">Open 24×7.</span></h1>
+<p>This is our e-commerce website product — product catalogue, search, categories, cart and checkout. Fully customised with your brand, products and payment gateway.</p></div>
+<div class="controls"><input id="search" placeholder="🔍 Search products..." oninput="render()">
+<button class="chip on" data-cat="All" onclick="setCat(this)">All</button>
+<button class="chip" data-cat="Fashion" onclick="setCat(this)">👕 Fashion</button>
+<button class="chip" data-cat="Tech" onclick="setCat(this)">🎧 Tech</button>
+<button class="chip" data-cat="Home" onclick="setCat(this)">🏠 Home</button></div>
+<div class="grid" id="grid"></div>
+<div class="note">💡 <strong>Want this store for your brand?</strong> We customise design, products, payments (UPI/cards), delivery and offers for your business. <a href="../#contact" style="font-weight:800;color:#d63d6e">Talk to Shubhant Labs →</a></div>
+<div class="drawer" id="drawer"><button class="close" onclick="toggleCart()">✕</button><h2>Your Cart 🛒</h2><div id="items"></div>
+<div class="total"><span>Total</span><span id="total">₹0</span></div>
+<button class="checkout" onclick="checkout()">Checkout →</button>
+<p style="color:#5b657d;font-size:.88rem;margin-top:14px;text-align:center">Demo checkout · UPI, cards & COD added in your live store</p></div>
+<div class="toast" id="toast">Added to cart ✅</div>
+<p class="demo">Our e-commerce product by <a href="../">Shubhant Labs</a> — we build professional websites.</p>
+<script>
+const products=[
+{n:"Classic Cotton T-Shirt",c:"Fashion",e:"👕",p:799,m:1299,d:"Soft breathable cotton, perfect everyday fit."},
+{n:"Wireless Headphones",c:"Tech",e:"🎧",p:2499,m:3999,d:"40-hour battery, deep bass, Bluetooth 5.3."},
+{n:"Ceramic Coffee Mug",c:"Home",e:"☕",p:399,m:699,d:"Hand-glazed 350ml mug for slow mornings."},
+{n:"Running Shoes",c:"Fashion",e:"👟",p:1999,m:2999,d:"Lightweight mesh, cushioned sole, all-day comfort."},
+{n:"Smart Watch",c:"Tech",e:"⌚",p:3499,m:5999,d:"Heart-rate, SpO2, calls and 10-day battery."},
+{n:"Scented Candle Set",c:"Home",e:"🕯️",p:599,m:999,d:"Sandalwood, vanilla and jasmine — set of 3."},
+{n:"Denim Jacket",c:"Fashion",e:"🧥",p:1799,m:2799,d:"Classic wash, premium stitching, timeless style."},
+{n:"Bluetooth Speaker",c:"Tech",e:"🔊",p:1499,m:2499,d:"Room-filling sound, waterproof, 12-hour play."}];
+let cat="All",cart={};
+const fmt=n=>"₹"+n.toLocaleString("en-IN");
+function setCat(b){cat=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));render()}
+function render(){const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("grid").innerHTML=products.map((p,i)=>({p,i})).filter(({p})=>(cat==="All"||p.c===cat)&&p.n.toLowerCase().includes(q))
+.map(({p,i})=>`<div class="card"><div class="emo">${p.e}</div><h3>${p.n}</h3><p>${p.d}</p><div class="price">${fmt(p.p)} <s>${fmt(p.m)}</s></div><button class="add" onclick="add(${i})">Add to Cart</button></div>`).join("")||"<p>No products found.</p>"}
+function add(i){cart[i]=(cart[i]||0)+1;update();const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1400)}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];update()}
+function update(){const ids=Object.keys(cart);
+document.getElementById("count").textContent=ids.reduce((s,i)=>s+cart[i],0);
+document.getElementById("items").innerHTML=ids.length?ids.map(i=>`<div class="row"><div><strong>${products[i].e} ${products[i].n}</strong><br>${fmt(products[i].p)}</div><div class="qty"><button onclick="ch(${i},-1)">−</button> ${cart[i]} <button onclick="ch(${i},1)">+</button></div></div>`).join(""):"<p style='color:#5b657d'>Cart is empty. Add something you love!</p>";
+document.getElementById("total").textContent=fmt(ids.reduce((s,i)=>s+products[i].p*cart[i],0))}
+function toggleCart(){document.getElementById("drawer").classList.toggle("open")}
+function checkout(){if(!Object.keys(cart).length){alert("Your cart is empty.");return}alert("🎉 Demo order placed! In your live store, payment happens here via UPI/cards. Want this store? Talk to Shubhant Labs.");cart={};update();toggleCart()}
+render();update();
+</script></body></html>
