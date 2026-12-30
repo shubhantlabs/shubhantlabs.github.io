@@ -616,3 +616,19 @@ main {
     white-space: nowrap;
   }
 }
+
+/* Mobile top bar row order: brand + button first, menu strip second */
+@media (max-width: 760px) {
+  .brand {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .nav .btn-small {
+    grid-row: 1;
+    grid-column: 2;
+    width: auto;
+  }
+  .nav-links {
+    grid-row: 2;
+  }
+}
