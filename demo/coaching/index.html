@@ -1,16 +1,43 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RankUp Academy — Coaching Institute (Demo by Shubhant Labs)</title>
-<meta name="description" content="Demo coaching institute website by Shubhant Labs: courses, results, admissions.">
-<style>*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f4f7ff;color:#14213d}nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:#fff}nav b{font-size:1.35rem;color:#1d4ed8}.btn{background:#1d4ed8;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700}.hero{text-align:center;padding:76px 6vw;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff}.hero .emo{font-size:4rem}h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:14px 0;line-height:1.1}.hero p{opacity:.92;max-width:580px;margin:0 auto 28px}.btn-light{background:#facc15;color:#14213d}section{padding:56px 6vw;max-width:1100px;margin:auto}h2{font-size:2rem;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 28px rgba(20,33,61,.08)}.card .emo{font-size:2rem}.card p{color:#52607d;margin-top:8px}.stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;text-align:center}.stats b{font-size:2.2rem;color:#1d4ed8;display:block}.demo{text-align:center;padding:22px;color:#52607d}.demo a{color:#1d4ed8;font-weight:700}</style></head>
-<body><nav><b>🎓 RankUp Academy</b><a class="btn" href="#admission">Admissions Open</a></nav>
-<div class="hero"><div class="emo">🏆</div><h1>Your rank.<br>Our mission.</h1><p>JEE, NEET and Board coaching with small batches, daily practice and mentors who actually know your name.</p><a class="btn btn-light" href="#courses">Explore Courses ↓</a></div>
-<section><div class="stats"><div><b>2,400+</b>Students taught</div><div><b>312</b>Selections</div><div><b>15</b>Expert faculty</div><div><b>4.9★</b>Parent rating</div></div></section>
-<section id="courses"><h2>Courses</h2><div class="grid">
-<div class="card"><div class="emo">⚛️</div><h3>JEE (Main + Advanced)</h3><p>Class 11, 12 & droppers. Physics, Chemistry, Maths with weekly mock tests.</p></div>
-<div class="card"><div class="emo">🩺</div><h3>NEET-UG</h3><p>Biology-first preparation, NCERT line-by-line, 180-question practice sets.</p></div>
-<div class="card"><div class="emo">📚</div><h3>Boards + Foundation</h3><p>Class 8–10 Maths & Science foundation that makes 11th easy.</p></div>
-<div class="card"><div class="emo">💻</div><h3>Crash Courses</h3><p>90-day revision batches before boards and competitive exams.</p></div>
+<style>*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f4f7ff;color:#101c3d}
+nav{position:sticky;top:0;background:#101c3d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,64px);z-index:9}
+nav b{font-size:1.3rem}nav a{color:#bcd0ff;text-decoration:none;font-weight:700;margin-left:20px}
+.hero{padding:70px clamp(18px,5vw,64px);background:linear-gradient(120deg,#101c3d,#2451c6);color:#fff}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;max-width:720px}.hero p{margin:18px 0 26px;font-size:1.15rem;color:#c9d9ff}
+.btn{background:#ffb020;color:#101c3d;border:0;padding:14px 28px;border-radius:999px;font-weight:900;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:56px clamp(18px,5vw,64px)}h2{font-size:2rem;margin-bottom:8px}.muted{color:#5b6b8c;margin-bottom:26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.stat{background:#fff;border-radius:20px;padding:26px;text-align:center;box-shadow:0 10px 30px rgba(16,28,61,.08)}
+.stat b{font-size:2.2rem;color:#2451c6;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(16,28,61,.08)}
+.card h3{margin-bottom:8px}.fee{font-size:1.5rem;font-weight:900;color:#2451c6;margin:14px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:#fff;padding:26px;border-radius:20px;box-shadow:0 10px 30px rgba(16,28,61,.08)}
+input,select{padding:13px 16px;border:2px solid #dbe4f7;border-radius:12px;font-size:1rem;width:100%}
+footer{background:#101c3d;color:#bcd0ff;padding:34px clamp(18px,5vw,64px)}footer a{color:#fff;font-weight:800}</style></head><body>
+<nav><b>🎓 RankUp Academy</b><div><a href="#courses">Courses</a><a href="#admission">Admission</a><a href="admin/">Admin</a></div></nav>
+<div class="hero"><h1>Your rank. Our mission.</h1><p>JEE, NEET aur Board exams ke liye small batches, daily tests aur personal mentorship. Pehla demo class bilkul free.</p>
+<a class="btn" href="#admission">Book Free Demo Class →</a></div>
+<section><div class="stats">
+<div class="stat"><b>1,240+</b>Selections</div><div class="stat"><b>18</b>Expert Teachers</div>
+<div class="stat"><b>30</b>Students / Batch</div><div class="stat"><b>12 yrs</b>Experience</div></div></section>
+<section id="courses"><h2>Courses & Fees</h2><p class="muted">Transparent fees, monthly installments available. Koi hidden charge nahi.</p>
+<div class="grid">
+<div class="card"><h3>🚀 JEE Main + Advanced</h3><p class="muted" style="margin:0">Class 11–12 + Droppers · Physics, Chemistry, Maths · Daily practice sheets</p><div class="fee">₹45,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('JEE Main + Advanced')">Enquire →</button></div>
+<div class="card"><h3>🩺 NEET-UG</h3><p class="muted" style="margin:0">Class 11–12 + Droppers · Biology special focus · 180-question weekly tests</p><div class="fee">₹42,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('NEET-UG')">Enquire →</button></div>
+<div class="card"><h3>📚 Class 9–10 Boards</h3><p class="muted" style="margin:0">Maths, Science, English · Olympiad foundation · Parent progress reports</p><div class="fee">₹18,000<span style="font-size:.95rem;color:#5b6b8c">/year</span></div><button class="btn" onclick="pick('Class 9-10 Boards')">Enquire →</button></div>
 </div></section>
-<section id="admission"><div class="card" style="text-align:center;padding:44px"><h2>Admissions open for 2027 batches</h2><p style="margin-bottom:24px">Book a free demo class and counselling session for your child.</p><a class="btn" href="../../#contact">Book Free Demo Class →</a></div></section>
-<p class="demo">Demo website by <a href="../../">Shubhant Labs</a> — want one like this for your institute?</p>
-</body></html>
+<section id="admission"><h2>Admission Enquiry</h2><p class="muted">Form bharo — hum 24 hours me call karke free demo class fix karenge.</p>
+<form onsubmit="enquire(event)"><input id="eName" placeholder="Student name" required><input id="ePhone" placeholder="Parent phone" required>
+<select id="eCourse"><option>JEE Main + Advanced</option><option>NEET-UG</option><option>Class 9-10 Boards</option></select>
+<select id="eClass"><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>Dropper</option></select>
+<button class="btn">Submit Enquiry</button></form></section>
+<footer>RankUp Academy · Education Hub, India · Admissions open 2027 batch<br><br>Demo website by <a href="../../">Shubhant Labs</a> — want this for your institute? <a href="../../#contact">Talk to us →</a></footer>
+<script>
+function pick(c){document.getElementById("eCourse").value=c;document.getElementById("admission").scrollIntoView({behavior:"smooth"})}
+function enquire(e){e.preventDefault();const o={id:"RA"+Date.now().toString().slice(-6),date:new Date().toLocaleString("en-IN"),
+items:`${eName.value} · ${ePhone.value} · ${eCourse.value} · ${eClass.value}`,status:"New"};
+try{const a=JSON.parse(localStorage.getItem("rankup_enquiries")||"[]");a.unshift(o);localStorage.setItem("rankup_enquiries",JSON.stringify(a))}catch(err){}
+alert("✅ Enquiry "+o.id+" mil gayi! Institute admin dashboard me dikhegi, hum jald call karenge.");e.target.reset()}
+</script></body></html>
