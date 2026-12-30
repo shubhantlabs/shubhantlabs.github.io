@@ -19,7 +19,7 @@
 .deal{display:inline-block;background:#cc0c39;font-weight:800;padding:6px 14px;border-radius:6px;margin-bottom:14px;font-size:.88rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:20px 3vw;max-width:1400px;margin:auto}
 .tile{background:#fff;padding:20px;border-radius:8px;cursor:pointer}.tile h3{font-size:1.08rem;margin-bottom:12px}
-.tile .emo{font-size:3.4rem;text-align:center;padding:26px;background:linear-gradient(135deg,#fff3e4,#ffe9f3);border-radius:8px}
+.tile .emo{font-size:3.4rem;text-align:center;padding:26px;background:linear-gradient(135deg,#fff3e4,#ffe9f3);border-radius:8px}.tile img{width:100%;height:170px;object-fit:cover;border-radius:8px}
 .tile p{color:#007185;font-size:.9rem;margin-top:12px}
 .section{max-width:1400px;margin:auto;padding:8px 3vw 30px}.section h2{font-size:1.5rem;margin:18px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
@@ -76,7 +76,8 @@ let cat="All",cart={};
 const fmt=n=>"₹"+n.toLocaleString("en-IN");
 const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
 document.getElementById("catbar").innerHTML=CATS.map(([c,e])=>`<button data-cat="${c}" class="${c==='All'?'on':''}" onclick="setCat('${c}')">${e} ${c}</button>`).join("");
-document.getElementById("tiles").innerHTML=CATS.slice(1).map(([c,e])=>`<div class="tile" onclick="setCat('${c}')"><h3>${c} | Up to 60% off</h3><div class="emo">${e}</div><p>Shop now →</p></div>`).join("");
+const TILEIMG={"Fashion":0,"Electronics":4,"Home & Kitchen":11,"Beauty":14,"Sports":16,"Books":19,"Toys & Games":23,"Grocery":27};
+document.getElementById("tiles").innerHTML=CATS.slice(1).map(([c,e])=>`<div class="tile" onclick="setCat('${c}')"><h3>${e} ${c} | Up to 60% off</h3><img loading="lazy" src="https://images.unsplash.com/photo-${IMG[TILEIMG[c]]}?w=640&q=80&auto=format&fit=crop" alt="${c}"><p>Shop now →</p></div>`).join("");
 function setCat(c){cat=c;document.querySelectorAll(".catbar button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));
 document.getElementById("gridtitle").textContent=c==="All"?"Today's Deals":c;render();window.scrollTo({top:document.getElementById("gridtitle").offsetTop-90,behavior:"smooth"})}
 function render(){const q=document.getElementById("search").value.toLowerCase();
