@@ -1,5 +1,5 @@
 /*
-  Logistics Management System — demo data
+  DistroTrack — demo data
   The dashboard first tries the Laravel API (/api/...).
   If the API is not running, this sample data is shown so
   the project can be demonstrated anywhere.

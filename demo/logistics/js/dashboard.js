@@ -1,5 +1,5 @@
 /*
-  Logistics Management System — dashboard logic
+  DistroTrack — dashboard logic
   Shows distribution orders, drivers, trucks and clients.
   Status can be changed and new orders can be added.
   Data is saved in the browser for demo; the Laravel API
