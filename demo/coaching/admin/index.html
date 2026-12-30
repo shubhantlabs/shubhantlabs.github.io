@@ -1,26 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin — RankUp Academy</title><style>*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f4f7ff;color:#101c3d;padding:34px clamp(18px,5vw,56px)}
-h1{font-size:1.9rem;margin-bottom:6px}.muted{color:#5b6b8c;margin-bottom:24px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
-.kpi{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(16,28,61,.08)}.kpi b{font-size:1.8rem;display:block}
-.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(16,28,61,.08);overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;color:#5b6b8c;font-size:.8rem;text-transform:uppercase;padding:10px;border-bottom:2px solid #dbe4f7}
-td{padding:11px 10px;border-bottom:1px solid #dbe4f7}select{padding:8px;border-radius:8px;border:2px solid #dbe4f7}
-a{color:#2451c6;font-weight:800}</style></head><body>
+<title>Admin — RankUp Academy</title><link rel="stylesheet" href="css/admin.css"></head><body>
 <h1>🎓 RankUp Academy — Admin</h1><p class="muted">Website se connected dashboard — admission enquiries (leads) yahan dikhengi. <a href="../">← Back to website</a></p>
 <div class="kpis"><div class="kpi"><b id="k1">0</b>Total Enquiries</div><div class="kpi"><b id="k2">0</b>New Leads</div><div class="kpi"><b id="k3">0</b>Admissions Done</div></div>
 <div class="panel"><div id="list"></div></div>
-<script>
-const KEY="rankup_enquiries";
-const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
-function render(){const a=get();
-document.getElementById("k1").textContent=a.length;
-document.getElementById("k2").textContent=a.filter(o=>o.status==="New").length;
-document.getElementById("k3").textContent=a.filter(o=>o.status==="Admitted").length;
-document.getElementById("list").innerHTML=a.length?`<table><thead><tr><th>ID</th><th>Date</th><th>Student Details</th><th>Status</th></tr></thead><tbody>${
-a.map((o,i)=>`<tr><td><strong>${o.id}</strong></td><td>${o.date}</td><td>${o.items}</td>
-<td><select onchange="setS(${i},this.value)">${["New","Called","Demo Done","Admitted"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`
-:"<p class='muted'>Abhi enquiries nahi hain. Website se admission form bharke dekho — lead yahan dikhegi.</p>"}
-function setS(i,s){const a=get();a[i].status=s;localStorage.setItem(KEY,JSON.stringify(a));render()}
-render();
-</script></body></html>
+<script src="js/admin.js"></script></body></html>

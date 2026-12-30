@@ -1,0 +1,36 @@
+*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#eaeded;color:#0f1111}
+.top{background:#131921;color:#fff;display:flex;align-items:center;gap:18px;padding:12px 3vw;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:900;white-space:nowrap}.logo span{color:#febd69}
+.deliver{font-size:.82rem;color:#ccc}.deliver b{color:#fff;display:block;font-size:.95rem}
+.search{flex:1;display:flex;min-width:240px}.search input{flex:1;padding:13px 16px;border:0;border-radius:8px 0 0 8px;font-size:1rem}
+.search button{background:#febd69;border:0;padding:0 22px;border-radius:0 8px 8px 0;font-size:1.15rem;cursor:pointer}
+.account{font-size:.82rem;color:#ccc}.account b{color:#fff;display:block}
+.cartbtn{background:none;border:0;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;white-space:nowrap}
+.cartbtn span{background:#f08804;border-radius:50%;padding:2px 8px}
+.catbar{background:#232f3e;color:#fff;display:flex;gap:4px;padding:8px 3vw;overflow-x:auto;white-space:nowrap}
+.catbar button{background:none;border:1px solid transparent;color:#fff;padding:7px 13px;border-radius:6px;cursor:pointer;font-weight:600;font-size:.92rem}
+.catbar button:hover,.catbar button.on{border-color:#fff}
+.hero{background:linear-gradient(100deg,#ff7a59,#ff5e8a 45%,#7c6cf0);color:#fff;padding:44px 5vw}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.1}.hero p{opacity:.94;margin-top:10px;max-width:640px}
+.deal{display:inline-block;background:#cc0c39;font-weight:800;padding:6px 14px;border-radius:6px;margin-bottom:14px;font-size:.88rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:20px 3vw;max-width:1400px;margin:auto}
+.tile{background:#fff;padding:20px;border-radius:8px;cursor:pointer}.tile h3{font-size:1.08rem;margin-bottom:12px}
+.tile .emo{font-size:3.4rem;text-align:center;padding:26px;background:linear-gradient(135deg,#fff3e4,#ffe9f3);border-radius:8px}.tile img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+.tile p{color:#007185;font-size:.9rem;margin-top:12px}
+.section{max-width:1400px;margin:auto;padding:8px 3vw 30px}.section h2{font-size:1.5rem;margin:18px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:7px}
+.card .emo{font-size:3.6rem;text-align:center;padding:28px;background:#f7f7f7;border-radius:8px}.card img{width:100%;height:210px;object-fit:cover;border-radius:8px;background:#f7f7f7}
+.card h3{font-size:1rem;font-weight:600}.stars{color:#f08804;font-size:.92rem}.stars span{color:#007185}
+.off{background:#cc0c39;color:#fff;font-weight:800;font-size:.8rem;padding:4px 8px;border-radius:5px;align-self:flex-start}
+.price{font-size:1.45rem;font-weight:700}.price s{color:#565959;font-size:.9rem;font-weight:400}
+.delivery{font-size:.86rem;color:#333}.delivery b{color:#067d62}
+.add{background:#ffd814;border:0;padding:11px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:auto}.add:hover{background:#f7ca00}
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,94vw);height:100%;background:#fff;box-shadow:-16px 0 44px rgba(0,0,0,.25);transition:right .25s;z-index:20;padding:26px;overflow:auto}
+.drawer.open{right:0}.row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:800}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;padding:18px 0}
+.checkout{width:100%;background:#ffd814;border:0;padding:15px;border-radius:999px;font-weight:900;cursor:pointer}
+.close{float:right;background:none;border:0;font-size:1.4rem;cursor:pointer}
+footer{background:#131921;color:#ddd;text-align:center;padding:34px 5vw;margin-top:30px}footer a{color:#febd69;font-weight:700}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#067d62;color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:30}.toast.show{transform:translateX(-50%)}
