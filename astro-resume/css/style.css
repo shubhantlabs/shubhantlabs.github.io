@@ -261,3 +261,69 @@ footer {
     padding-top: 40px;
   }
 }
+
+/* Fully workable app additions */
+.stats {
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 18px;
+}
+.candidate-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.candidate {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid #262f5c;
+  border-radius: 16px;
+  padding: 16px;
+}
+.candidate.top {
+  outline: 2px solid var(--gold);
+}
+.rank {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+.cand-main {
+  flex: 1;
+  min-width: 0;
+}
+.cand-main h4 {
+  margin: 0 0 4px;
+}
+.cand-main p {
+  margin: 2px 0;
+  color: var(--muted);
+}
+.cand-score {
+  text-align: center;
+  display: grid;
+}
+.cand-score b {
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+.cand-score span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resume-card,
+  #resume-card * {
+    visibility: visible;
+  }
+  #resume-card {
+    position: absolute;
+    inset: 0;
+    color: #111;
+  }
+}

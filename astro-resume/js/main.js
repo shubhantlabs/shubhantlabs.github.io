@@ -1,123 +1,202 @@
-/* Astro Resume: real astronomical calculation (Sun + Moon positions,
-   Lahiri ayanamsa) -> sidereal rashi, nakshatra and pada.
-   Birth time is treated as IST. Scores are derived from chart factors:
-   Moon strength, Sun (10th-house lord proxy), tithi and nakshatra group. */
-const rad = (deg) => (deg * Math.PI) / 180;
-const norm = (deg) => ((deg % 360) + 360) % 360;
+/* Astro Resume app: resume builder, company shortlist, admin.
+   Data is saved in localStorage for this demo (no payment yet). */
+const store = {
+  read(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  write(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  },
+};
 
-function julianDay(date, time) {
-  const [y, m, d] = date.split("-").map(Number);
-  const [hh, mm] = time.split(":").map(Number);
-  const utcHour = hh + mm / 60 - 5.5; // IST -> UTC
-  let year = y,
-    month = m;
-  if (month <= 2) {
-    year -= 1;
-    month += 12;
-  }
-  const A = Math.floor(year / 100);
-  const B = 2 - A + Math.floor(A / 4);
-  return (
-    Math.floor(365.25 * (year + 4716)) +
-    Math.floor(30.6001 * (month + 1)) +
-    d +
-    B -
-    1524.5 +
-    utcHour / 24
-  );
+function allCandidates() {
+  return [...DEMO_CANDIDATES, ...store.read("astro_candidates", [])];
 }
 
-function moonLongitude(jd) {
-  const T = (jd - 2451545) / 36525;
-  const L0 = norm(218.3165 + 481267.8813 * T);
-  const M = norm(134.9634 + 477198.8676 * T);
-  const D = norm(297.8502 + 445267.1115 * T);
-  const Ms = norm(357.5291 + 35999.0503 * T);
-  const F = norm(93.2721 + 483202.0175 * T);
-  return norm(
-    L0 +
-      6.289 * Math.sin(rad(M)) +
-      1.274 * Math.sin(rad(2 * D - M)) +
-      0.658 * Math.sin(rad(2 * D)) +
-      0.214 * Math.sin(rad(2 * M)) -
-      0.186 * Math.sin(rad(Ms)) -
-      0.114 * Math.sin(rad(2 * F)),
-  );
+function renderStats() {
+  const resumes = store.read("astro_resumes", []).length;
+  const companies = store.read("astro_waitlist", []).length;
+  document.getElementById("site-stats").textContent =
+    `✨ ${allCandidates().length} candidates · 📄 ${resumes} Astro Resumes built · 🏢 ${companies} companies on waitlist`;
 }
 
-function sunLongitude(jd) {
-  const T = (jd - 2451545) / 36525;
-  const L0 = norm(280.4665 + 36000.7698 * T);
-  const M = norm(357.5291 + 35999.0503 * T);
-  return norm(L0 + 1.9148 * Math.sin(rad(M)) + 0.02 * Math.sin(rad(2 * M)));
-}
-
-function chart(date, time) {
-  const jd = julianDay(date, time);
-  const year = Number(date.split("-")[0]);
-  const ayanamsa = 23.85 + 0.0139 * (year - 2000); // Lahiri, approx
-  const moon = norm(moonLongitude(jd) - ayanamsa);
-  const sun = norm(sunLongitude(jd) - ayanamsa);
-  const rashiIndex = Math.floor(moon / 30);
-  const nakIndex = Math.floor(moon / (360 / 27));
-  const pada = Math.floor((moon % (360 / 27)) / (360 / 108)) + 1;
-  const sunRashi = Math.floor(sun / 30);
-  const tithi = Math.floor(norm(moon - sun) / 12) + 1;
-  return { moon, sun, rashiIndex, nakIndex, pada, sunRashi, tithi };
-}
-
-/* Score from chart factors, not random: exalted/friendly signs score higher */
-const MOON_STRENGTH = [7.5, 9.5, 7, 8.5, 7.5, 7, 8, 5.5, 8, 7, 6.5, 8.5]; // Taurus exalted, Scorpio weak
-const SUN_STRENGTH = [9.5, 7, 7.5, 7, 9, 7.5, 5.5, 7, 8.5, 7.5, 7, 8]; // Aries exalted, Libra weak
-function clampScore(v) {
-  return Math.round(Math.max(4, Math.min(9.9, v)) * 10) / 10;
-}
-
-document.getElementById("score-form").addEventListener("submit", (event) => {
+/* ---------- Resume builder ---------- */
+document.getElementById("resume-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const data = new FormData(event.target);
-  const name = data.get("name");
-  const c = chart(data.get("dob"), data.get("time"));
-  const waxing = c.tithi <= 15 ? 0.6 : -0.2; // Shukla paksha Moon is stronger
-  const career = clampScore(
-    (MOON_STRENGTH[c.rashiIndex] + SUN_STRENGTH[c.sunRashi]) / 2 + waxing,
-  );
-  const leadership = clampScore(
-    SUN_STRENGTH[c.sunRashi] + (c.rashiIndex === 4 ? 0.5 : 0),
-  );
-  const stability = clampScore(MOON_STRENGTH[c.rashiIndex] + waxing);
-  const luck = clampScore(6.5 + ((c.nakIndex % 9) - 4) * 0.35 + waxing);
-  const total = clampScore((career + leadership + stability + luck) / 4);
-  const line = CAREER_LINES[c.rashiIndex % CAREER_LINES.length];
-  const box = document.getElementById("score-result");
+  const d = new FormData(event.target);
+  const p = astroProfile(d.get("dob"), d.get("time"));
+  const resume = {
+    name: d.get("name"),
+    role: d.get("role"),
+    skills: d.get("skills"),
+    experience: d.get("experience"),
+    place: d.get("place"),
+    score: p.total,
+    rashi: p.rashi,
+    nakshatra: p.nakshatra,
+    at: Date.now(),
+  };
+  const resumes = store.read("astro_resumes", []);
+  resumes.push(resume);
+  store.write("astro_resumes", resumes);
+
+  const box = document.getElementById("resume-result");
   box.hidden = false;
-  box.innerHTML = `<div class="big-score">${total}<span>/10</span></div>
-    <h3>${name} — Astro Score ${total}</h3>
-    <p>🌙 Chandra Rashi: <b>${RASHIS[c.rashiIndex]}</b><br/>
-    ⭐ Nakshatra: <b>${NAKSHATRAS[c.nakIndex]}</b> (Pada ${c.pada})<br/>
-    ☀️ Surya Rashi: <b>${RASHIS[c.sunRashi]}</b> · Tithi: <b>${c.tithi}</b></p>
-    <ul class="bars">
-      <li>Career strength <b>${career}</b></li>
-      <li>Leadership <b>${leadership}</b></li>
-      <li>Stability <b>${stability}</b></li>
-      <li>Lucky period <b>${luck}</b></li>
-    </ul>
-    <p>${line}</p>
-    <a class="btn" href="#pricing">Unlock full Astro Resume — ₹199</a>`;
+  box.innerHTML = `<div class="resume-card" id="resume-card">
+      <div class="big-score">${p.total}<span>/10</span></div>
+      <h3>${resume.name}</h3>
+      <p><b>${resume.role}</b> · ${resume.experience} yrs experience</p>
+      <p>🛠️ ${resume.skills}</p>
+      <p>🌙 Chandra Rashi: <b>${p.rashi}</b><br/>
+      ⭐ Nakshatra: <b>${p.nakshatra}</b> (Pada ${p.pada})<br/>
+      ☀️ Surya Rashi: <b>${p.sunRashiName}</b> · Tithi: <b>${p.tithi}</b></p>
+      <ul class="bars">
+        <li>Career strength <b>${p.career}</b></li>
+        <li>Leadership <b>${p.leadership}</b></li>
+        <li>Stability <b>${p.stability}</b></li>
+        <li>Lucky period <b>${p.luck}</b></li>
+      </ul>
+      <p>${CAREER_LINES[p.rashiIndex % CAREER_LINES.length]}</p>
+    </div>
+    <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <p class="note">✅ Saved. Companies can now see you in the shortlist below.</p>`;
   box.scrollIntoView({ behavior: "smooth" });
+  renderCandidates(document.querySelector("#filter-form input").value);
+  renderAdmin();
+  renderStats();
 });
+
+/* ---------- Company shortlist ---------- */
+function rankCandidates(skill) {
+  const wanted = (skill || "").trim().toLowerCase();
+  return allCandidates()
+    .map((c) => {
+      const p = astroProfile(c.dob, c.time);
+      const skillMatch =
+        wanted && c.skills.some((s) => s.toLowerCase().includes(wanted))
+          ? 3
+          : 0;
+      const rankScore =
+        Math.round(
+          (p.total + skillMatch + Math.min(c.experience || 0, 5) * 0.2) * 10,
+        ) / 10;
+      return { ...c, profile: p, rankScore, skillMatch: skillMatch > 0 };
+    })
+    .sort((a, b) => b.rankScore - a.rankScore);
+}
+
+function renderCandidates(skill) {
+  const list = rankCandidates(skill);
+  document.getElementById("candidate-list").innerHTML = list
+    .map(
+      (c, i) => `
+    <article class="candidate ${i === 0 ? "top" : ""}">
+      <div class="rank">#${i + 1}</div>
+      <div class="cand-main">
+        <h4>${c.name} ${i === 0 ? "👑 Top pick" : ""}</h4>
+        <p>${c.role || "Candidate"} · ${c.experience || 0} yrs · ${c.skills.join(", ")} ${c.skillMatch ? "✅ skill match" : ""}</p>
+        <p>🌙 ${c.profile.rashi} · ⭐ ${c.profile.nakshatra}</p>
+      </div>
+      <div class="cand-score"><b>${c.profile.total}</b><span>Astro</span><b>${c.rankScore}</b><span>Rank</span></div>
+    </article>`,
+    )
+    .join("");
+}
+
+document.getElementById("filter-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderCandidates(new FormData(event.target).get("skill"));
+});
+
+document
+  .getElementById("candidate-form")
+  .addEventListener("submit", (event) => {
+    event.preventDefault();
+    const d = new FormData(event.target);
+    const added = store.read("astro_candidates", []);
+    added.push({
+      name: d.get("name"),
+      role: "Candidate",
+      skills: d
+        .get("skills")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      experience: 0,
+      dob: d.get("dob"),
+      time: d.get("time"),
+    });
+    store.write("astro_candidates", added);
+    event.target.reset();
+    renderCandidates(document.querySelector("#filter-form input").value);
+    renderAdmin();
+    renderStats();
+  });
 
 document.getElementById("waitlist-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const data = new FormData(event.target);
-  const list = JSON.parse(localStorage.getItem("astro_waitlist") || "[]");
+  const d = new FormData(event.target);
+  const list = store.read("astro_waitlist", []);
   list.push({
-    company: data.get("company"),
-    email: data.get("email"),
+    company: d.get("company"),
+    email: d.get("email"),
     at: Date.now(),
   });
-  localStorage.setItem("astro_waitlist", JSON.stringify(list));
+  store.write("astro_waitlist", list);
   document.getElementById("waitlist-msg").textContent =
     "✅ You are on the waitlist. We will contact you at launch.";
   event.target.reset();
+  renderAdmin();
+  renderStats();
 });
+
+/* ---------- Admin ---------- */
+function renderAdmin() {
+  const resumes = store.read("astro_resumes", []);
+  const companies = store.read("astro_waitlist", []);
+  const candidates = allCandidates();
+  const avg = candidates.length
+    ? Math.round(
+        (candidates.reduce(
+          (sum, c) => sum + astroProfile(c.dob, c.time).total,
+          0,
+        ) /
+          candidates.length) *
+          10,
+      ) / 10
+    : 0;
+  document.getElementById("admin-kpis").innerHTML = `
+    <article class="card price"><h3>Candidates</h3><p class="amount">${candidates.length}</p></article>
+    <article class="card price"><h3>Resumes built</h3><p class="amount">${resumes.length}</p></article>
+    <article class="card price"><h3>Companies waiting</h3><p class="amount">${companies.length}</p></article>
+    <article class="card price"><h3>Average Astro Score</h3><p class="amount">${avg}</p></article>`;
+  document.getElementById("admin-lists").innerHTML = `
+    <h3>Latest resumes</h3>
+    ${
+      resumes.length
+        ? `<ul class="bars">${resumes
+            .slice(-5)
+            .reverse()
+            .map((r) => `<li>${r.name} — ${r.role} <b>${r.score}/10</b></li>`)
+            .join("")}</ul>`
+        : "<p class='note'>No resumes yet. Build the first one above.</p>"
+    }
+    <h3>Company waitlist</h3>
+    ${
+      companies.length
+        ? `<ul class="bars">${companies
+            .slice(-5)
+            .reverse()
+            .map((c) => `<li>${c.company} <b>${c.email}</b></li>`)
+            .join("")}</ul>`
+        : "<p class='note'>No companies yet.</p>"
+    }`;
+}
+
+renderCandidates("");
+renderAdmin();
+renderStats();

@@ -6,20 +6,20 @@
     <title>Astro Resume — Your Stars. Your Career Score.</title>
     <meta
       name="description"
-      content="Get your Astro Score from your birth chart. Candidates add it to their resume, companies shortlist smarter."
+      content="Build your Astro Resume, get your Astro Score from your birth chart, and companies shortlist smarter."
     />
-    <link rel="stylesheet" href="css/style.css?v=1" />
+    <link rel="stylesheet" href="css/style.css?v=2" />
   </head>
   <body>
     <header class="nav">
       <a class="brand" href="#top">✨ Astro <em>Resume</em></a>
       <nav class="nav-links">
-        <a href="#score">Astro Score</a>
-        <a href="#how">How it works</a>
-        <a href="#companies">For Companies</a>
+        <a href="#builder">Build Resume</a>
+        <a href="#companies">Company Shortlist</a>
+        <a href="#admin">Admin</a>
         <a href="#pricing">Pricing</a>
       </nav>
-      <a class="btn btn-small" href="#score">Check my score</a>
+      <a class="btn btn-small" href="#builder">Start free</a>
     </header>
     <main id="top">
       <section class="hero">
@@ -30,72 +30,91 @@
           >
         </h1>
         <p class="lead">
-          Astro Resume gives every candidate an Astro Score from their birth
-          chart — career strength, leadership, stability and lucky period. Add
-          it to your resume. Companies shortlist smarter.
+          Build your Astro Resume in 2 minutes. Get your Astro Score from real
+          Sun and Moon positions. Companies shortlist by skill + stars together.
         </p>
         <div class="hero-cta">
-          <a class="btn" href="#score">✨ Get my free Astro Score</a>
+          <a class="btn" href="#builder">✨ Build my Astro Resume</a>
           <a class="btn btn-ghost" href="#companies">I am a company</a>
         </div>
+        <p class="stats" id="site-stats"></p>
       </section>
 
-      <section id="score" class="section">
-        <h2>Check your Astro Score — free</h2>
+      <section id="builder" class="section">
+        <h2>Build your Astro Resume</h2>
         <div class="score-box">
-          <form id="score-form">
+          <form id="resume-form">
             <label
-              >Your name<input
+              >Full name<input
                 name="name"
                 required
                 placeholder="e.g. Aarav Sharma"
             /></label>
             <label
+              >Job role<input
+                name="role"
+                required
+                placeholder="e.g. Sales Executive"
+            /></label>
+            <label
+              >Skills (comma separated)<input
+                name="skills"
+                required
+                placeholder="Sales, Excel, Hindi, English"
+            /></label>
+            <label
+              >Experience (years)<input
+                name="experience"
+                type="number"
+                min="0"
+                max="50"
+                required
+                placeholder="2"
+            /></label>
+            <label
               >Date of birth<input name="dob" type="date" required
             /></label>
-            <label>Birth time<input name="time" type="time" required /></label>
+            <label
+              >Birth time (IST)<input name="time" type="time" required
+            /></label>
             <label
               >Birth place<input
                 name="place"
                 required
                 placeholder="e.g. Pune, Maharashtra"
             /></label>
-            <button class="btn" type="submit">Reveal my Astro Score ✨</button>
+            <button class="btn" type="submit">
+              Generate my Astro Resume ✨
+            </button>
           </form>
-          <div id="score-result" class="score-result" hidden></div>
+          <div id="resume-result" class="score-result" hidden></div>
         </div>
         <p class="note">
-          Demo score based on Vedic chart factors. Full report unlocks career
-          house, dasha period and best job months.
+          Calculated from real Sun and Moon positions with Lahiri ayanamsa. Your
+          data stays in this browser for the demo.
         </p>
-      </section>
-
-      <section id="how" class="section">
-        <h2>How it works</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>1. Enter birth details</h3>
-            <p>Date, time and place of birth. 30 seconds only.</p>
-          </article>
-          <article class="card">
-            <h3>2. Get your Astro Score</h3>
-            <p>Career, leadership, stability and luck — one score out of 10.</p>
-          </article>
-          <article class="card">
-            <h3>3. Add to your resume</h3>
-            <p>
-              Download your Astro Resume card and stand out from 1,000 resumes.
-            </p>
-          </article>
-        </div>
       </section>
 
       <section id="companies" class="section">
-        <h2>For companies: shortlist smarter</h2>
+        <h2>Company shortlist dashboard</h2>
         <p class="lead">
-          Upload 100 resumes. We rank candidates by skill match + Astro Score +
-          team compatibility. Astro is an extra insight — never the only reason.
+          Demo candidates ranked by skill match + Astro Score. Add your own
+          candidate, change the required skill, and see the ranking change live.
         </p>
+        <form id="filter-form" class="waitlist">
+          <input name="skill" placeholder="Required skill, e.g. Sales" />
+          <button class="btn" type="submit">Rank candidates</button>
+        </form>
+        <div id="candidate-list" class="candidate-list"></div>
+        <h3>Add candidate</h3>
+        <form id="candidate-form" class="waitlist">
+          <input name="name" required placeholder="Candidate name" />
+          <input name="skills" required placeholder="Skills, comma separated" />
+          <input name="dob" type="date" required />
+          <input name="time" type="time" required />
+          <button class="btn" type="submit">Add + calculate score</button>
+        </form>
+        <h3>Company waitlist</h3>
         <form id="waitlist-form" class="waitlist">
           <input name="company" required placeholder="Company name" />
           <input name="email" type="email" required placeholder="Work email" />
@@ -104,27 +123,33 @@
         <p id="waitlist-msg" class="note"></p>
       </section>
 
+      <section id="admin" class="section">
+        <h2>Admin dashboard</h2>
+        <div class="grid" id="admin-kpis"></div>
+        <div id="admin-lists"></div>
+      </section>
+
       <section id="pricing" class="section">
         <h2>Pricing</h2>
         <div class="grid">
           <article class="card price">
             <h3>Free</h3>
             <p class="amount">₹0</p>
-            <p>Basic Astro Score</p>
+            <p>Astro Score + resume card</p>
           </article>
           <article class="card price featured">
             <h3>Astro Resume</h3>
             <p class="amount">₹199</p>
-            <p>Full report + resume card PDF</p>
+            <p>Full report + PDF (coming soon)</p>
           </article>
           <article class="card price">
             <h3>Premium</h3>
             <p class="amount">₹499</p>
-            <p>Best job period, lucky months, interview dates</p>
+            <p>Best job period, lucky months (coming soon)</p>
           </article>
         </div>
         <p class="note">
-          Company plans from ₹999/month — join the waitlist above.
+          Payment is not active yet. Everything on this page is free to use now.
         </p>
       </section>
     </main>
@@ -135,6 +160,7 @@
       </p>
     </footer>
     <script src="js/astro-data.js?v=1"></script>
-    <script src="js/main.js?v=2"></script>
+    <script src="js/astro-engine.js?v=1"></script>
+    <script src="js/main.js?v=3"></script>
   </body>
 </html>

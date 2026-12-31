@@ -49,3 +49,47 @@ const CAREER_LINES = [
   "Mercury strength — communication and business roles shine.",
   "Mars drive — competitive fields bring your best results.",
 ];
+
+/* Demo candidates for the company shortlist */
+const DEMO_CANDIDATES = [
+  {
+    name: "Priya Nair",
+    role: "Sales Executive",
+    skills: ["Sales", "Hindi", "Excel"],
+    experience: 3,
+    dob: "1998-04-12",
+    time: "09:15",
+  },
+  {
+    name: "Rohan Patil",
+    role: "Sales Executive",
+    skills: ["Sales", "English", "CRM"],
+    experience: 2,
+    dob: "2000-01-15",
+    time: "10:30",
+  },
+  {
+    name: "Sneha Kulkarni",
+    role: "Accountant",
+    skills: ["Tally", "Excel", "GST"],
+    experience: 4,
+    dob: "1997-11-03",
+    time: "06:45",
+  },
+  {
+    name: "Amit Verma",
+    role: "Developer",
+    skills: ["Python", "JavaScript", "SQL"],
+    experience: 5,
+    dob: "1995-08-21",
+    time: "14:20",
+  },
+  {
+    name: "Kavita Singh",
+    role: "Sales Executive",
+    skills: ["Sales", "Telecalling", "Hindi"],
+    experience: 1,
+    dob: "2001-06-30",
+    time: "23:10",
+  },
+];
