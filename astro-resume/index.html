@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astro Resume — Your Stars. Your Career Score.</title>
+    <meta
+      name="description"
+      content="Get your Astro Score from your birth chart. Candidates add it to their resume, companies shortlist smarter."
+    />
+    <link rel="stylesheet" href="css/style.css?v=1" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top">✨ Astro <em>Resume</em></a>
+      <nav class="nav-links">
+        <a href="#score">Astro Score</a>
+        <a href="#how">How it works</a>
+        <a href="#companies">For Companies</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-small" href="#score">Check my score</a>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <p class="badge">🔮 The future of hiring is written in the stars</p>
+        <h1>
+          Your resume shows skills.<br /><span class="grad"
+            >Your stars show destiny.</span
+          >
+        </h1>
+        <p class="lead">
+          Astro Resume gives every candidate an Astro Score from their birth
+          chart — career strength, leadership, stability and lucky period. Add
+          it to your resume. Companies shortlist smarter.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#score">✨ Get my free Astro Score</a>
+          <a class="btn btn-ghost" href="#companies">I am a company</a>
+        </div>
+      </section>
+
+      <section id="score" class="section">
+        <h2>Check your Astro Score — free</h2>
+        <div class="score-box">
+          <form id="score-form">
+            <label
+              >Your name<input
+                name="name"
+                required
+                placeholder="e.g. Aarav Sharma"
+            /></label>
+            <label
+              >Date of birth<input name="dob" type="date" required
+            /></label>
+            <label>Birth time<input name="time" type="time" required /></label>
+            <label
+              >Birth place<input
+                name="place"
+                required
+                placeholder="e.g. Pune, Maharashtra"
+            /></label>
+            <button class="btn" type="submit">Reveal my Astro Score ✨</button>
+          </form>
+          <div id="score-result" class="score-result" hidden></div>
+        </div>
+        <p class="note">
+          Demo score based on Vedic chart factors. Full report unlocks career
+          house, dasha period and best job months.
+        </p>
+      </section>
+
+      <section id="how" class="section">
+        <h2>How it works</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>1. Enter birth details</h3>
+            <p>Date, time and place of birth. 30 seconds only.</p>
+          </article>
+          <article class="card">
+            <h3>2. Get your Astro Score</h3>
+            <p>Career, leadership, stability and luck — one score out of 10.</p>
+          </article>
+          <article class="card">
+            <h3>3. Add to your resume</h3>
+            <p>
+              Download your Astro Resume card and stand out from 1,000 resumes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="companies" class="section">
+        <h2>For companies: shortlist smarter</h2>
+        <p class="lead">
+          Upload 100 resumes. We rank candidates by skill match + Astro Score +
+          team compatibility. Astro is an extra insight — never the only reason.
+        </p>
+        <form id="waitlist-form" class="waitlist">
+          <input name="company" required placeholder="Company name" />
+          <input name="email" type="email" required placeholder="Work email" />
+          <button class="btn" type="submit">Join company waitlist</button>
+        </form>
+        <p id="waitlist-msg" class="note"></p>
+      </section>
+
+      <section id="pricing" class="section">
+        <h2>Pricing</h2>
+        <div class="grid">
+          <article class="card price">
+            <h3>Free</h3>
+            <p class="amount">₹0</p>
+            <p>Basic Astro Score</p>
+          </article>
+          <article class="card price featured">
+            <h3>Astro Resume</h3>
+            <p class="amount">₹199</p>
+            <p>Full report + resume card PDF</p>
+          </article>
+          <article class="card price">
+            <h3>Premium</h3>
+            <p class="amount">₹499</p>
+            <p>Best job period, lucky months, interview dates</p>
+          </article>
+        </div>
+        <p class="note">
+          Company plans from ₹999/month — join the waitlist above.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p>
+        ✨ Astro Resume by <a href="../">Shubhant Labs</a> · Your stars. Your
+        career score.
+      </p>
+    </footer>
+    <script src="js/astro-data.js?v=1"></script>
+    <script src="js/main.js?v=1"></script>
+  </body>
+</html>
