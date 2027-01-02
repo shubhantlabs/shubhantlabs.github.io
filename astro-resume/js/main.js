@@ -96,7 +96,7 @@ function buildResume(form) {
         <li>Stability <b>${p.stability}</b></li>
         <li>Lucky period <b>${p.luck}</b></li>
       </ul>
-      <p>${CAREER_LINES[p.rashiIndex % CAREER_LINES.length]}</p>
+      <p>${CAREER_LINES[p.rashiIndex % CAREER_LINES.length]}</p>${dashaTimeline(p, d.get("dob"))}
     </div>
     <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
     <p class="note">✅ Saved. Companies can now see you in the shortlist below.</p>`;
@@ -104,6 +104,37 @@ function buildResume(form) {
   renderCandidates(document.querySelector("#filter-form input").value);
   renderAdmin();
   renderStats();
+}
+
+/* Vimshottari dasha timeline (4th dimension: your time periods) */
+const DASHA_LORDS = [
+  ["Ketu", 7],
+  ["Shukra", 20],
+  ["Surya", 6],
+  ["Chandra", 10],
+  ["Mangal", 7],
+  ["Rahu", 18],
+  ["Guru", 16],
+  ["Shani", 19],
+  ["Budh", 17],
+];
+function dashaTimeline(profile, dob) {
+  const lordIndex = profile.nakIndex % 9;
+  const nakSpan = 360 / 27;
+  const elapsedFraction = (profile.moon % nakSpan) / nakSpan;
+  const birthYear = Number(dob.split("-")[0]);
+  let year = birthYear;
+  let html = '<h4>🕰️ Your dasha timeline</h4><ul class="bars">';
+  for (let i = 0; i < 5; i++) {
+    const [lord, years] = DASHA_LORDS[(lordIndex + i) % 9];
+    const span = i === 0 ? Math.round(years * (1 - elapsedFraction)) : years;
+    const current =
+      new Date().getFullYear() >= year &&
+      new Date().getFullYear() < year + span;
+    html += `<li>${current ? "▶ " : ""}${lord} Mahadasha <b>${year}–${year + span}</b></li>`;
+    year += span;
+  }
+  return html + "</ul>";
 }
 
 /* ---------- Company shortlist ---------- */

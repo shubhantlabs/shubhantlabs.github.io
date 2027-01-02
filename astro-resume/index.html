@@ -8,7 +8,7 @@
       name="description"
       content="Build your Astro Resume, get your Astro Score from your birth chart, and companies shortlist smarter."
     />
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
   </head>
   <body>
     <header class="nav">
@@ -27,6 +27,23 @@
           id="astro-3d"
           aria-label="3D solar system with zodiac ring"
         ></canvas>
+        <div class="time-controls">
+          <button class="btn btn-small" id="time-play" type="button">
+            ▶ Time travel
+          </button>
+          <input
+            id="time-slider"
+            type="range"
+            min="-3650"
+            max="3650"
+            value="0"
+            aria-label="Travel days in past or future"
+          />
+          <span id="time-label">Today</span>
+        </div>
+        <p class="note">
+          4D = 3D space + time. Drag the slider — planets move to that date.
+        </p>
         <p class="badge">🔮 The future of hiring is written in the stars</p>
         <h1>
           Your resume shows skills.<br /><span class="grad"
@@ -174,9 +191,9 @@
       </p>
     </footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/three-scene.js?v=1"></script>
+    <script src="js/three-scene.js?v=2"></script>
     <script src="js/astro-data.js?v=2"></script>
     <script src="js/astro-engine.js?v=2"></script>
-    <script src="js/main.js?v=5"></script>
+    <script src="js/main.js?v=6"></script>
   </body>
 </html>

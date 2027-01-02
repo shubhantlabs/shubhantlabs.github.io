@@ -484,3 +484,24 @@ footer {
     transform: perspective(900px) rotateY(0) scale(1);
   }
 }
+
+/* 4D time controls */
+.time-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0 4px;
+}
+.time-controls input[type="range"] {
+  flex: 1 1 200px;
+  max-width: 340px;
+  accent-color: var(--gold);
+  height: 28px;
+}
+#time-label {
+  font-weight: 800;
+  color: var(--gold);
+  min-width: 150px;
+}

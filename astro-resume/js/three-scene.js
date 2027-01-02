@@ -144,14 +144,54 @@
   window.addEventListener("resize", resize);
   resize();
 
+  /* 4D: time offset in days, controlled by slider / play button */
+  let dayOffset = 0;
+  let playing = false;
+  const slider = document.getElementById("time-slider");
+  const label = document.getElementById("time-label");
+  const playBtn = document.getElementById("time-play");
+  function showDate() {
+    const d = new Date(Date.now() + dayOffset * 86400000);
+    label.textContent =
+      d.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }) +
+      (dayOffset === 0
+        ? " (Today)"
+        : dayOffset > 0
+          ? ` (+${Math.round(dayOffset)}d)`
+          : ` (${Math.round(dayOffset)}d)`);
+  }
+  if (slider) {
+    slider.addEventListener("input", () => {
+      dayOffset = Number(slider.value);
+      showDate();
+    });
+    showDate();
+  }
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "⏸ Pause time" : "▶ Time travel";
+    });
+  }
+
   const clock = new THREE.Clock();
   (function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
     sun.rotation.y = t * 0.15;
     glow.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
+    if (playing) {
+      dayOffset += 2.2;
+      if (dayOffset > 3650) dayOffset = -3650;
+      if (slider) slider.value = dayOffset;
+      showDate();
+    }
     planets.forEach((p) => {
-      const a = p.angle + t * p.speed * 0.35;
+      const a = p.angle + t * p.speed * 0.35 + dayOffset * p.speed * 0.017;
       p.mesh.position.set(
         Math.cos(a) * p.radius,
         Math.sin(t + p.radius) * 0.08,
