@@ -362,3 +362,7 @@ section {
     transform: translateY(-4px);
   }
 }
+
+/* Anchor headings clear the sticky header; nav stays one row */
+section{scroll-margin-top:84px}
+@media(max-width:560px){nav{flex-wrap:nowrap;gap:8px}nav a{font-size:.9rem;white-space:nowrap}}
