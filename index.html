@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=8" />
+    <link rel="stylesheet" href="css/style.css?v=9" />
   </head>
   <body>
     <header class="nav">
@@ -74,6 +74,30 @@
             <li>🔍 SEO-ready</li>
             <li>🎯 Built to convert</li>
           </ul>
+        </div>
+        <div class="hero-3d">
+          <canvas
+            id="labs-3d"
+            aria-label="4D animated Shubhant Labs products orbiting"
+          ></canvas>
+          <div class="time-controls">
+            <button class="btn btn-small" id="labs-time-play" type="button">
+              ▶ Time travel
+            </button>
+            <input
+              id="labs-time-slider"
+              type="range"
+              min="0"
+              max="23.99"
+              step="0.01"
+              value="12"
+              aria-label="Hour of day"
+            />
+            <span id="labs-time-label">☀️ Afternoon · 12:00</span>
+          </div>
+          <p class="note-4d">
+            4D = 3D space + time. Drag time — light changes.
+          </p>
         </div>
         <div class="hero-art">
           <img
@@ -401,5 +425,7 @@
       <span>Your business, professionally online.</span>
     </footer>
     <script src="js/main.js?v=4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-scene.js?v=1"></script>
   </body>
 </html>

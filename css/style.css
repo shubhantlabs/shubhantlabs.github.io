@@ -639,3 +639,49 @@ main {
     justify-content: flex-start;
   }
 }
+
+/* 4D hero scene */
+.hero-3d {
+  grid-column: 1/-1;
+  text-align: center;
+}
+#labs-3d {
+  width: 100%;
+  height: min(46vw, 340px);
+  display: block;
+  margin: 0 auto;
+}
+.time-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 8px 0 2px;
+}
+.time-controls input[type="range"] {
+  flex: 1 1 180px;
+  max-width: 320px;
+  accent-color: #ff5e8a;
+  height: 28px;
+}
+#labs-time-label {
+  font-weight: 800;
+  color: #7c3aed;
+  min-width: 170px;
+}
+.note-4d {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 2px 0 10px;
+}
+.work-card,
+.card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.work-card:hover {
+  transform: perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
+  box-shadow: 0 22px 44px rgba(124, 58, 237, 0.22);
+}
