@@ -8,7 +8,7 @@
       name="description"
       content="Build your Astro Resume, get your Astro Score from your birth chart, and companies shortlist smarter."
     />
-    <link rel="stylesheet" href="css/style.css?v=3" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
   </head>
   <body>
     <header class="nav">
@@ -157,6 +157,16 @@
         </p>
       </section>
     </main>
+    <div id="process-overlay" hidden>
+      <div class="process-wheel">
+        <span>♈</span><span>♉</span><span>♊</span><span>♋</span
+        ><span>♌</span><span>♍</span><span>♎</span><span>♏</span
+        ><span>♐</span><span>♑</span><span>♒</span><span>♓</span>
+        <div class="process-core">✨</div>
+      </div>
+      <p id="process-step">Reading your birth chart…</p>
+      <div class="process-bar"><div id="process-fill"></div></div>
+    </div>
     <footer>
       <p>
         ✨ Astro Resume by <a href="../">Shubhant Labs</a> · Your stars. Your
@@ -167,6 +177,6 @@
     <script src="js/three-scene.js?v=1"></script>
     <script src="js/astro-data.js?v=2"></script>
     <script src="js/astro-engine.js?v=2"></script>
-    <script src="js/main.js?v=4"></script>
+    <script src="js/main.js?v=5"></script>
   </body>
 </html>

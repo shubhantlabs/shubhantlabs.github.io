@@ -27,6 +27,39 @@ function renderStats() {
 /* ---------- Resume builder ---------- */
 document.getElementById("resume-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  runProcessThen(() => buildResume(event.target));
+});
+
+function runProcessThen(done) {
+  const overlay = document.getElementById("process-overlay");
+  const step = document.getElementById("process-step");
+  const fill = document.getElementById("process-fill");
+  const steps = [
+    "🌙 Reading your birth chart…",
+    "☀️ Calculating Sun and Moon positions…",
+    "⭐ Finding rashi and nakshatra…",
+    "🪐 Checking career house strength…",
+    "✨ Generating your Astro Score…",
+  ];
+  overlay.hidden = false;
+  steps.forEach((text, i) => {
+    setTimeout(() => {
+      step.textContent = text;
+      fill.style.width = `${((i + 1) / steps.length) * 100}%`;
+    }, i * 620);
+  });
+  setTimeout(
+    () => {
+      overlay.hidden = true;
+      fill.style.width = "0";
+      done();
+    },
+    steps.length * 620 + 350,
+  );
+}
+
+function buildResume(form) {
+  const event = { target: form };
   const d = new FormData(event.target);
   const p = astroProfile(d.get("dob"), d.get("time"));
   const resume = {
@@ -46,6 +79,9 @@ document.getElementById("resume-form").addEventListener("submit", (event) => {
 
   const box = document.getElementById("resume-result");
   box.hidden = false;
+  box.classList.remove("reveal-3d");
+  void box.offsetWidth;
+  box.classList.add("reveal-3d");
   box.innerHTML = `<div class="resume-card" id="resume-card">
       <div class="big-score">${p.total}<span>/10</span></div>
       <h3>${resume.name}</h3>
@@ -68,7 +104,7 @@ document.getElementById("resume-form").addEventListener("submit", (event) => {
   renderCandidates(document.querySelector("#filter-form input").value);
   renderAdmin();
   renderStats();
-});
+}
 
 /* ---------- Company shortlist ---------- */
 function rankCandidates(skill) {
