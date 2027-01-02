@@ -8,7 +8,7 @@
       name="description"
       content="Build your Astro Resume, get your Astro Score from your birth chart, and companies shortlist smarter."
     />
-    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=3" />
   </head>
   <body>
     <header class="nav">
@@ -23,6 +23,10 @@
     </header>
     <main id="top">
       <section class="hero">
+        <canvas
+          id="astro-3d"
+          aria-label="3D solar system with zodiac ring"
+        ></canvas>
         <p class="badge">🔮 The future of hiring is written in the stars</p>
         <h1>
           Your resume shows skills.<br /><span class="grad"
@@ -159,6 +163,8 @@
         career score.
       </p>
     </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-scene.js?v=1"></script>
     <script src="js/astro-data.js?v=2"></script>
     <script src="js/astro-engine.js?v=2"></script>
     <script src="js/main.js?v=4"></script>

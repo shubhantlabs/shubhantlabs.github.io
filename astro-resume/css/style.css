@@ -327,3 +327,28 @@ footer {
     color: #111;
   }
 }
+
+/* 3D hero scene + tilt cards */
+#astro-3d {
+  width: 100%;
+  height: min(52vw, 380px);
+  display: block;
+  margin: 0 auto 6px;
+  border-radius: 22px;
+}
+.card,
+.candidate,
+.score-box {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.card:hover,
+.candidate:hover {
+  transform: perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-4px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+.big-score {
+  text-shadow: 0 0 26px rgba(245, 196, 81, 0.65);
+}
